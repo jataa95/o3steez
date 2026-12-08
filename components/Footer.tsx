@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="weave border-t border-line">
+    <footer className="weave text-cream">
       <div className="gutter py-14">
         <div className="text-[13vw] leading-none text-bone md:text-[9vw]">
           <Logo />

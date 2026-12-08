@@ -16,14 +16,14 @@ const points = [
 export default function About() {
   return (
     <>
-      <section className="gutter pt-28 pb-12 md:pt-36">
+      <section className="gutter pt-36 pb-12 md:pt-44">
         <p className="eyebrow fade-up">Our story</p>
         <h1 className="fade-up mt-3 font-display text-[16vw] leading-[0.85] md:text-[9vw]" style={{ animationDelay: "120ms" }}>
           High level <em className="text-steez">steez.</em>
         </h1>
-        <p className="fade-up mt-6 max-w-xl text-lg text-bone/80" style={{ animationDelay: "240ms" }}>
+        <p className="fade-up mt-6 max-w-xl text-lg text-ink/80" style={{ animationDelay: "240ms" }}>
           O3 Steez is a Nigerian streetwear label made for people who move with intent. Our motto is simple:
-          <em className="font-display text-2xl text-bone"> {site.tagline}.</em>
+          <em className="font-display text-2xl text-ink"> {site.tagline}.</em>
         </p>
       </section>
 
@@ -31,12 +31,12 @@ export default function About() {
         <Image src="/media/steez-cover-trio.webp" alt="The O3 Steez crew" fill priority sizes="100vw" className="object-cover object-[50%_30%]" />
       </section>
 
-      <section className="gutter grid gap-px border-y border-line bg-line md:grid-cols-2">
+      <section className="grid gap-px border-y border-line bg-line md:grid-cols-2">
         {points.map(([t, d], i) => (
-          <Reveal key={t} delay={(i % 2) * 100} className="bg-ink px-2 py-10 md:p-12">
+          <Reveal key={t} delay={(i % 2) * 100} className="bg-cream px-4 py-10 md:p-12">
             <span className="font-display text-7xl text-steez">{String(i + 1).padStart(2, "0")}</span>
             <h2 className="mt-4 font-display text-4xl">{t}</h2>
-            <p className="mt-3 max-w-md text-ash">{d}</p>
+            <p className="mt-3 max-w-md text-mute">{d}</p>
           </Reveal>
         ))}
       </section>
@@ -54,10 +54,10 @@ export default function About() {
           Join the <em className="text-steez">crew.</em>
         </h2>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
-          <Link href="/shop" className="rounded-full bg-bone px-6 py-3.5 text-[12px] uppercase tracking-[0.14em] text-ink hover:bg-steez hover:text-bone">
+          <Link href="/shop" className="rounded-full bg-ink px-6 py-3.5 text-[12px] uppercase tracking-[0.14em] text-cream hover:bg-steez">
             Shop the collection
           </Link>
-          <a href={site.instagram} target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3.5 text-[12px] uppercase tracking-[0.14em] hover:border-bone">
+          <a href={site.instagram} target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3.5 text-[12px] uppercase tracking-[0.14em] hover:border-ink">
             Follow @{site.handle}
           </a>
         </div>

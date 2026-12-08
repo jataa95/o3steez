@@ -30,20 +30,20 @@ export function ShopGrid() {
 
   const pill = (on: boolean) =>
     `rounded-full border px-4 py-2 text-[12px] uppercase tracking-[0.12em] transition ${
-      on ? "border-bone bg-bone text-ink" : "border-line text-bone hover:border-bone"
+      on ? "border-ink bg-ink text-cream" : "border-line text-ink hover:border-ink"
     }`;
 
   return (
     <>
-      <div className="gutter pt-28 pb-8 md:pt-36">
+      <div className="gutter pt-32 pb-8 md:pt-40">
         <p className="eyebrow">Shop · {list.length} pieces</p>
         <h1 className="mt-3 font-display text-[18vw] leading-[0.85] md:text-[10vw]">
           {active ? active.label : <>Shop <em className="text-steez">All</em></>}
         </h1>
-        {active && <p className="mt-3 max-w-md text-ash">{active.line}</p>}
+        {active && <p className="mt-3 max-w-md text-mute">{active.line}</p>}
       </div>
 
-      <div className="gutter sticky top-16 z-30 flex flex-wrap items-center justify-between gap-3 border-y border-line bg-ink/85 py-3 backdrop-blur">
+      <div className="gutter sticky top-24 z-30 flex flex-wrap items-center justify-between gap-3 border-y border-line bg-cream/90 py-3 backdrop-blur">
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
           <Link href={href()} className={pill(!active)} scroll={false}>
             All
@@ -54,12 +54,12 @@ export function ShopGrid() {
             </Link>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-ash">
+        <label className="flex items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-mute">
           Sort
           <select
             value={sort}
             onChange={(e) => router.replace(href(active?.id, e.target.value), { scroll: false })}
-            className="cursor-pointer rounded-full border border-line bg-ink px-3 py-2 text-bone"
+            className="cursor-pointer rounded-full border border-line bg-cream px-3 py-2 text-ink"
           >
             {Object.entries(sorts).map(([k, v]) => (
               <option key={k} value={k}>

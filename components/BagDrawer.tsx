@@ -35,17 +35,17 @@ export function BagDrawer() {
     <div className={`fixed inset-0 z-[70] ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
       <div
         onClick={() => setOpen(false)}
-        className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-ink/40 backdrop-blur-sm transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}
       />
       <aside
         role="dialog"
         aria-label="Your bag"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-line bg-coal transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] ${
+        className={`absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-line bg-cream transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex h-16 items-center justify-between border-b border-line px-5">
-          <span className="text-[13px] uppercase tracking-[0.12em]">Bag ({count})</span>
+          <span className="font-display text-2xl">Your bag <sup className="eyebrow">{count}</sup></span>
           <button onClick={() => setOpen(false)} className="cursor-pointer text-[13px] uppercase tracking-[0.12em] hover:opacity-70" tabIndex={open ? 0 : -1}>
             Close
           </button>
@@ -58,7 +58,7 @@ export function BagDrawer() {
               href="/shop"
               onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
-              className="rounded-full bg-bone px-6 py-3 text-[13px] uppercase tracking-[0.12em] text-ink hover:bg-steez hover:text-bone"
+              className="rounded-full bg-ink px-6 py-3 text-[13px] uppercase tracking-[0.12em] text-cream hover:bg-steez"
             >
               Shop the collection
             </Link>
@@ -68,7 +68,7 @@ export function BagDrawer() {
             <ul className="flex-1 divide-y divide-line overflow-y-auto">
               {items.map((i, n) => (
                 <li key={`${i.slug}-${i.colour}-${i.size}`} className="flex gap-4 p-5">
-                  <Link href={`/shop/${i.slug}`} onClick={() => setOpen(false)} className="relative h-28 w-22 shrink-0 overflow-hidden bg-ink">
+                  <Link href={`/shop/${i.slug}`} onClick={() => setOpen(false)} className="relative h-28 w-22 shrink-0 overflow-hidden bg-paper">
                     <Image src={i.image} alt={i.name} fill sizes="88px" className="object-cover" />
                   </Link>
                   <div className="flex flex-1 flex-col">
@@ -78,7 +78,7 @@ export function BagDrawer() {
                         Remove
                       </button>
                     </div>
-                    <p className="mt-1 text-sm text-ash">
+                    <p className="mt-1 text-sm text-mute">
                       {i.colour} · {i.size}
                     </p>
                     <div className="mt-auto flex items-center gap-3">
@@ -98,17 +98,18 @@ export function BagDrawer() {
               ))}
             </ul>
             <div className="space-y-3 border-t border-line p-5">
-              <p className="text-sm text-ash">
-                Tap <span className="text-bone">Order on Instagram</span>. We copy your order so you can paste it straight into the DM to @{site.handle}.
+              <p className="text-sm text-mute">
+                Tap <span className="text-ink">Order on Instagram</span>. We copy your order so you can paste it straight into the DM to @{site.handle}.
               </p>
               <button
                 onClick={order}
                 tabIndex={open ? 0 : -1}
-                className="w-full cursor-pointer rounded-full bg-steez py-4 text-[13px] uppercase tracking-[0.12em] text-bone hover:bg-bone hover:text-ink"
+                className="w-full cursor-pointer rounded-full bg-steez py-4 text-[13px] uppercase tracking-[0.12em] text-cream hover:bg-ink"
               >
                 {copied ? "Order copied. Paste it in the DM" : "Order on Instagram"}
               </button>
-              <button onClick={clear} className="eyebrow w-full cursor-pointer py-1 hover:text-bone" tabIndex={open ? 0 : -1}>
+              <p className="text-center text-xs text-mute">Nationwide delivery · Payment confirmed in the DM</p>
+              <button onClick={clear} className="eyebrow w-full cursor-pointer py-1 hover:text-ink" tabIndex={open ? 0 : -1}>
                 Clear bag
               </button>
             </div>
