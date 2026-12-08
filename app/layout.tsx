@@ -27,7 +27,7 @@ export const viewport: Viewport = { themeColor: "#050505" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
       <body id="top" className="grain min-h-svh">
         <BagProvider>
           <Header />

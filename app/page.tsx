@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Marquee } from "@/components/Marquee";
+import { Preloader } from "@/components/Preloader";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { ArrowIcon, BoxIcon, ChatIcon, InstagramIcon, RulerIcon, TruckIcon } from "@/components/Icons";
@@ -33,10 +34,13 @@ export default function Home() {
 
   return (
     <>
+      <Preloader />
+
       {/* HERO — street film */}
       <section className="relative mt-24 h-[calc(100svh-6rem)] min-h-[560px] md:grid md:grid-cols-[1fr_auto] md:gap-0">
         <div className="absolute inset-0 overflow-hidden bg-ink md:relative md:order-2 md:aspect-[4/5] md:h-full">
           <video
+            data-hero
             className="size-full object-cover"
             src="/media/hero-street.mp4"
             poster="/media/hero-street-poster.webp"

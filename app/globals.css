@@ -132,6 +132,15 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
+/* Hold hero intro animations until the preloader lifts */
+.preloader-active .split-char,
+.preloader-active .fade-up {
+  animation-play-state: paused;
+}
+.preloaded .preloader {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grain::after, .marquee { animation: none; }
   .split-char, .fade-up { animation: none; transform: none; opacity: 1; }
